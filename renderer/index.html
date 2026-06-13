@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 自定义标题栏 -->
+  <div class="title-bar" id="titleBar">
+    <div class="title-bar-drag">
+      <span class="title-icon">🍅</span>
+      <span class="title-text">番茄钟</span>
+    </div>
+    <div class="title-bar-controls">
+      <button class="title-btn" id="btnPin" title="置顶">📌</button>
+      <button class="title-btn" id="btnMin" title="最小化">─</button>
+      <button class="title-btn btn-close" id="btnClose" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <!-- 主容器 -->
+  <div class="container">
+    <!-- 模式切换 -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="work">🍅 专注</button>
+      <button class="mode-tab" data-mode="shortBreak">☕ 短休息</button>
+      <button class="mode-tab" data-mode="longBreak">🌿 长休息</button>
+    </div>
+
+    <!-- 圆形进度环 -->
+    <div class="timer-ring-container">
+      <svg class="timer-ring" viewBox="0 0 200 200">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <circle class="ring-bg" cx="100" cy="100" r="88" />
+        <circle class="ring-progress mode-work" id="progressRing" cx="100" cy="100" r="88"
+                filter="url(#glow)" />
+      </svg>
+      <div class="timer-display">
+        <div class="timer-time" id="timerDisplay">25:00</div>
+        <div class="timer-label" id="timerLabel">准备好开始专注了吗？</div>
+      </div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button class="btn btn-primary" id="btnStart">
+        <span class="btn-icon">▶</span>
+        <span class="btn-text">开始</span>
+      </button>
+      <button class="btn btn-secondary" id="btnReset">
+        <span class="btn-icon">↺</span>
+        <span class="btn-text">重置</span>
+      </button>
+    </div>
+
+    <!-- 统计信息 -->
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-value" id="sessionCount">0</div>
+        <div class="stat-label">今日番茄</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value" id="totalFocus">0 分钟</div>
+        <div class="stat-label">今日专注</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 完成弹窗 -->
+  <div class="overlay" id="overlay">
+    <div class="modal" id="modal">
+      <div class="modal-icon">🎉</div>
+      <div class="modal-title" id="modalTitle">太棒了！</div>
+      <div class="modal-message" id="modalMessage">一个番茄钟完成！休息一下吧~</div>
+      <button class="btn btn-primary" id="btnModalClose">好的</button>
+    </div>
+  </div>
+
+  <!-- 音效（用 oscillator 生成，无需外部文件） -->
+  <script src="app.js"></script>
+</body>
+</html>
